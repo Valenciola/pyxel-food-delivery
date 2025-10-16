@@ -1,5 +1,9 @@
 import pyxel
 
+TILES = {
+
+}
+
 class App:
     def __init__(self):
         pyxel.init(160, 120) # This is the viewport I wanted, specified (width, height)
@@ -34,6 +38,11 @@ class App:
         # Clamp player when the tilemap clamps
         self.player_x = max(0, min(self.player_x, map_width_px - 8))
         self.player_y = max(0, min(self.player_y, map_height_px - 8))
+
+        tile_x = self.player_x // 8
+        tile_y = self.player_y // 8
+        tile_index = pyxel.tilemaps[0].pget(tile_x, tile_y)
+        print(tile_index)
 
     def draw(self):
         pyxel.cls(0)
